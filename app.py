@@ -3,668 +3,500 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 st.set_page_config(
-    page_title="A Garden for Manisha",
-    page_icon="🌹",
+    page_title="Manisha's Secret Garden",
+    page_icon="🌷",
     layout="wide",
     initial_sidebar_state="collapsed"
 )
 
 st.markdown("""
 <style>
-header, footer, #MainMenu,
-[data-testid="stHeader"] {
-    display: none !important;
-}
-.block-container {
-    padding: 0 !important;
-    max-width: 100% !important;
-}
-[data-testid="stAppViewContainer"] {
-    background: #100e14;
-}
+    #MainMenu, footer, header {visibility: hidden;}
+    .block-container {
+        padding: 0 !important;
+        max-width: 100% !important;
+    }
+    iframe {
+        border: none !important;
+    }
 </style>
 """, unsafe_allow_html=True)
 
 html = r"""
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+* { box-sizing: border-box; }
 
 body {
-    background: #100e14;
-    font-family: Georgia, serif;
-    overflow: hidden;
-    color: #f9e8e1;
+    margin: 0;
+    background: #090e1c;
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
 }
 
-.scene {
-    height: 100vh;
-    min-height: 720px;
-    width: 100%;
+#game {
+    min-height: 850px;
+    padding: 30px 18px 50px;
     position: relative;
     overflow: hidden;
-    background:
-        radial-gradient(ellipse at 50% 60%, #593344 0%, transparent 55%),
-        linear-gradient(180deg, #17151f 0%, #352632 60%, #111c18 100%);
-}
-
-.ambient {
-    position: absolute;
-    width: 450px;
-    height: 450px;
-    border-radius: 50%;
-    background: #e89caa;
-    filter: blur(130px);
-    opacity: .12;
-    top: 20%;
-    left: 50%;
-    transform: translateX(-50%);
-}
-
-.stars {
-    position: absolute;
-    inset: 0;
-}
-
-.star {
-    position: absolute;
-    background: #ffe4cc;
-    border-radius: 50%;
-    animation: sparkle 3s infinite alternate;
-}
-
-@keyframes sparkle {
-    from {opacity: .1; transform: scale(.6);}
-    to {opacity: .9; transform: scale(1.7);}
-}
-
-/* Opening screen */
-
-.intro {
-    position: absolute;
-    inset: 0;
-    z-index: 20;
-    background: linear-gradient(145deg,#17151f,#392533);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
     text-align: center;
-    padding: 25px;
-    transition: 1.5s;
+    background:
+      radial-gradient(ellipse at 50% 110%, #263d45 0%, transparent 55%),
+      radial-gradient(ellipse at 15% 10%, #35264c 0%, transparent 40%),
+      linear-gradient(160deg, #101326, #101e2b 60%, #142b31);
 }
 
-.intro.hide {
-    opacity: 0;
-    visibility: hidden;
+#game:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: .45;
     pointer-events: none;
+    background-image:
+      radial-gradient(2px 2px at 10% 20%, white, transparent),
+      radial-gradient(2px 2px at 75% 15%, white, transparent),
+      radial-gradient(1px 1px at 45% 35%, white, transparent),
+      radial-gradient(2px 2px at 90% 60%, white, transparent),
+      radial-gradient(1px 1px at 20% 75%, white, transparent),
+      radial-gradient(2px 2px at 65% 80%, white, transparent);
 }
 
-.topline {
-    font-family: Arial,sans-serif;
-    font-size: 10px;
-    letter-spacing: 7px;
+.content {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+    margin: auto;
+}
+
+.eyebrow {
+    color: #e9c9a8;
+    font-size: 11px;
+    letter-spacing: 4px;
     text-transform: uppercase;
-    color: #d9a89f;
-    margin-bottom: 32px;
+    margin-top: 18px;
 }
 
-.intro h1 {
-    font-weight: normal;
-    font-size: clamp(42px,8vw,76px);
-    line-height: 1.2;
-    color: #f8e6dd;
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    font-size: clamp(38px, 7vw, 65px);
+    margin: 15px 0 10px;
+    line-height: 1.1;
 }
 
-.intro h1 span {
-    color: #e9a7ac;
+h1 span {
+    color: #f2c8d7;
     font-style: italic;
 }
 
-.intro p {
-    margin-top: 25px;
-    line-height: 2;
+.subtitle {
+    color: #c2c6d2;
     font-size: 15px;
-    color: #c9b8b6;
+    line-height: 1.7;
+    max-width: 490px;
+    margin: 15px auto 25px;
 }
 
-.open-btn {
-    margin-top: 42px;
-    background: transparent;
-    color: #f8dfd5;
-    border: 1px solid #c9948e;
-    padding: 17px 35px;
-    font-size: 10px;
-    letter-spacing: 4px;
+.panel {
+    background: rgba(255,255,255,.065);
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 22px;
+    padding: 22px;
+    backdrop-filter: blur(12px);
+    margin: 20px auto;
+}
+
+.primary {
+    border: 0;
+    border-radius: 50px;
+    padding: 14px 27px;
+    color: #241b29;
+    background: linear-gradient(120deg, #f7d8c5, #edb9d0);
+    font-size: 14px;
+    font-weight: 700;
     cursor: pointer;
-    transition: .4s;
+    transition: .25s;
+    box-shadow: 0 8px 30px #e8a9c52b;
 }
 
-.open-btn:hover {
-    background: #d69c9b;
-    color: #251923;
-    box-shadow: 0 0 35px #df9c9b55;
+.primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px #e8a9c55c;
 }
 
-/* Garden */
-
-.garden {
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    height: 72%;
-    opacity: 0;
-    transition: 2s;
+#progress-wrap {
+    width: min(100%, 440px);
+    margin: 20px auto;
 }
 
-.garden.show {
-    opacity: 1;
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    color: #d9d5e1;
+    font-size: 12px;
+    margin-bottom: 8px;
 }
 
-.ground {
-    position: absolute;
-    bottom: -12%;
-    width: 100%;
-    height: 35%;
-    border-radius: 50% 50% 0 0;
+.track {
+    height: 7px;
+    background: #ffffff1a;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #f3c3d1, #f4d6aa);
+    border-radius: 20px;
+    transition: width .4s;
+}
+
+#garden {
+    height: 320px;
+    max-width: 620px;
+    margin: 15px auto;
+    position: relative;
+    border-radius: 25px;
+    overflow: hidden;
+    border: 1px solid #ffffff20;
     background:
-        radial-gradient(ellipse at 50% 0%,#526147,#233126 65%,#111a15);
-    filter: blur(4px);
+      radial-gradient(ellipse at 50% 100%, #34504b 0%, transparent 60%),
+      linear-gradient(180deg, #172039, #1a3540);
+}
+
+#garden:before {
+    content: "";
+    position: absolute;
+    bottom: -75px;
+    left: -10%;
+    width: 120%;
+    height: 160px;
+    border-radius: 50%;
+    background: #203d38;
+    box-shadow: 0 -15px 50px #6b9a7430;
+}
+
+.moon {
+    position: absolute;
+    right: 12%;
+    top: 35px;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: #f8e8c8;
+    box-shadow: 0 0 35px #f8e8c86b;
 }
 
 .flower {
     position: absolute;
-    bottom: 9%;
-    width: 180px;
-    height: 410px;
-    opacity: 0;
-    transform-origin: bottom center;
+    bottom: 45px;
+    font-size: 32px;
+    filter: drop-shadow(0 0 8px #f3b8d1);
+    animation: sway 4s ease-in-out infinite alternate;
 }
-
-.garden.show .flower {
-    animation:
-        grow 2.7s cubic-bezier(.2,.8,.2,1) forwards,
-        sway 5s ease-in-out infinite 2.8s;
-}
-
-@keyframes grow {
-    0% {
-        transform: scale(.03) translateY(130px);
-        opacity: 0;
-    }
-    100% {
-        transform: scale(var(--scale,1)) translateY(0);
-        opacity: 1;
-    }
-}
+.flower.one { left: 13%; }
+.flower.two { left: 75%; bottom: 60px; animation-delay: .6s; }
+.flower.three { left: 43%; bottom: 25px; animation-delay: 1s; }
 
 @keyframes sway {
-    0%,100% { rotate: -1.5deg; }
-    50% { rotate: 2deg; }
+    from { transform: rotate(-9deg); }
+    to { transform: rotate(9deg); }
 }
 
-.plant-svg {
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-}
-
-.leaf {
-    transform-box: fill-box;
-    transform-origin: bottom center;
-    animation: leafSway 4s ease-in-out infinite alternate;
-}
-
-@keyframes leafSway {
-    from {transform: rotate(-4deg);}
-    to {transform: rotate(5deg);}
-}
-
-.petal {
-    opacity: 0;
-    transform-box: fill-box;
-    transform-origin: center bottom;
-}
-
-.garden.show .petal {
-    animation: bloom 1.5s ease-out forwards;
-}
-
-@keyframes bloom {
-    from {
-        transform: scale(.05) rotate(-25deg);
-        opacity: 0;
-    }
-    to {
-        transform: scale(1) rotate(0);
-        opacity: 1;
-    }
-}
-
-/* Personal message */
-
-.note-button {
+.firefly {
     position: absolute;
-    z-index: 8;
-    bottom: 7%;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #dca5a0;
+    z-index: 4;
+    width: 34px;
+    height: 34px;
     border: none;
-    color: #291c25;
-    padding: 15px 27px;
-    letter-spacing: 2px;
-    font-size: 10px;
-    cursor: pointer;
-    opacity: 0;
-    transition: 1s;
-    white-space: nowrap;
-}
-
-.note-button.show {
-    opacity: 1;
-}
-
-.note {
-    position: absolute;
-    inset: 0;
-    z-index: 15;
-    background: #17131cdd;
-    backdrop-filter: blur(12px);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    opacity: 0;
-    visibility: hidden;
-    transition: 1s;
-}
-
-.note.show {
-    opacity: 1;
-    visibility: visible;
-}
-
-.letter {
-    max-width: 490px;
-    width: 100%;
-    padding: 42px 30px;
-    text-align: center;
-    background: linear-gradient(145deg,#f6e7dd,#ead3cf);
-    color: #553541;
-    box-shadow: 0 20px 90px #0008;
-    position: relative;
-}
-
-.letter:before {
-    content: "";
-    position: absolute;
-    inset: 10px;
-    border: 1px solid #c99b97;
-    pointer-events: none;
-}
-
-.letter small {
-    font-family: Arial,sans-serif;
-    font-size: 9px;
-    letter-spacing: 5px;
-    color: #a46c70;
-    text-transform: uppercase;
-}
-
-.letter h2 {
-    font-size: clamp(30px,6vw,45px);
-    font-weight: normal;
-    font-style: italic;
-    margin: 22px 0;
-    color: #8c4c61;
-}
-
-.letter p {
-    font-size: 15px;
-    line-height: 2;
-    color: #684b53;
-}
-
-.letter .signature {
-    font-size: 20px;
-    font-style: italic;
-    margin-top: 25px;
-    color: #a64d68;
-}
-
-.close {
-    position: relative;
-    z-index: 2;
-    margin-top: 28px;
-    border: 1px solid #b77e81;
-    background: transparent;
-    padding: 10px 24px;
-    color: #684b53;
-    cursor: pointer;
-    font-size: 10px;
-    letter-spacing: 2px;
-}
-
-.pollen {
-    position: absolute;
-    width: 3px;
-    height: 3px;
-    background: #ffe4b5;
     border-radius: 50%;
-    box-shadow: 0 0 9px #ffe2ac;
-    animation: float 8s linear infinite;
-    pointer-events: none;
+    background: radial-gradient(circle, #fffbd3 0%, #f7d77c 25%, #e9bb4b55 60%, transparent 72%);
+    box-shadow: 0 0 22px 8px #f5d36a45;
+    cursor: pointer;
+    animation: float 2.4s ease-in-out infinite alternate;
+    transition: opacity .2s;
+}
+
+.firefly:after {
+    content: "✦";
+    position: absolute;
+    color: #fff9d9;
+    font-size: 18px;
+    left: 9px;
+    top: 5px;
 }
 
 @keyframes float {
-    0% {transform: translateY(0);opacity:0;}
-    20% {opacity:.8;}
-    100% {transform: translate(45px,-650px);opacity:0;}
+    from { transform: translateY(-8px); }
+    to { transform: translateY(10px); }
 }
 
-@media(max-width:600px) {
-    .garden {height: 63%;}
-    .flower {
-        width: 110px;
-        height: 310px;
-    }
-    .letter {padding: 35px 23px;}
-    .letter p {font-size: 13px;}
+#feedback {
+    min-height: 65px;
+    color: #f1d6df;
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    line-height: 1.5;
+    padding: 12px;
+}
+
+#final {
+    display: none;
+    animation: appear 1.2s ease both;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.final-card {
+    background: linear-gradient(145deg, #fff2e8, #f5dce7);
+    color: #382838;
+    border-radius: 25px;
+    padding: 30px 24px;
+    margin: 20px auto;
+    box-shadow: 0 15px 60px #0005;
+}
+
+.final-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 500;
+    margin: 8px 0 15px;
+}
+
+.final-card p {
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+#certificate {
+    border: 1px dashed #b98b9f;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 15px;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+#restart {
+    margin-top: 15px;
+    background: transparent;
+    color: #e9c9d7;
+    border: 1px solid #ffffff55;
+    border-radius: 30px;
+    padding: 11px 20px;
+    cursor: pointer;
+}
+
+.small {
+    font-size: 11px;
+    color: #aeb4c6;
+    margin-top: 18px;
+}
+
+@media(max-width: 480px) {
+    #game { padding: 20px 12px 35px; }
+    #garden { height: 290px; }
+    .panel { padding: 17px; }
 }
 </style>
 </head>
-
 <body>
+<div id="game">
+  <div class="content">
 
-<div class="scene">
+    <div class="eyebrow">A little mission made just for you</div>
+    <h1>The Secret<br><span>Garden</span></h1>
 
-    <div class="ambient"></div>
-    <div class="stars" id="stars"></div>
-
-    <!-- Opening -->
-
-    <div class="intro" id="intro">
-
-        <div class="topline">A little surprise for someone special</div>
-
-        <h1>
-            Dear <span>Manisha</span>,
-        </h1>
-
-        <p>
-            I wanted to give you something beautiful.<br>
-            Something that would make you smile.<br>
-            So I made a little world just for you.
-        </p>
-
-        <button class="open-btn" onclick="startGarden()">
-            OPEN YOUR LITTLE WORLD
-        </button>
-
+    <div class="subtitle" id="intro">
+      Manisha, this garden has been hiding five little lights.
+      Your mission is to find them all. Each one has a little
+      something waiting just for you.
     </div>
 
-    <!-- Garden -->
-
-    <div class="garden" id="garden">
-        <div id="plants"></div>
-        <div class="ground"></div>
+    <div id="start-panel" class="panel">
+      <div style="font-size:13px;color:#f0d6e0;letter-spacing:2px;">
+        YOUR SECRET MISSION
+      </div>
+      <h2 style="font-family:'Playfair Display';font-weight:500;">
+        Catch 5 fireflies
+      </h2>
+      <p style="color:#c4c6d3;font-size:13px;line-height:1.7;">
+        Look closely inside the garden. Tap or click each glowing
+        firefly before it disappears.
+      </p>
+      <button class="primary" onclick="startGame()">ACCEPT THE MISSION</button>
     </div>
 
-    <!-- Letter button -->
-
-    <button class="note-button" id="noteButton" onclick="openNote()">
-        A LITTLE LETTER FOR YOU
-    </button>
-
-    <!-- Personal letter -->
-
-    <div class="note" id="note">
-
-        <div class="letter">
-
-            <small>A little note from me</small>
-
-            <h2>For Manisha</h2>
-
-            <p>
-                If flowers could talk, I think they would tell you
-                how beautiful this world becomes when you smile.
-
-                <br><br>
-
-                I may not always have the perfect words,
-                and I may not always be able to give you
-                everything you deserve...
-
-                <br><br>
-
-                But if I could, I'd bring you a thousand flowers,
-                just to see that one smile of yours.
-
-                <br><br>
-
-                These flowers will eventually fade,
-                but the reason I made this little garden
-                will always remain special.
-
-                <br><br>
-
-                I hope this makes your day a little brighter.
-            </p>
-
-            <div class="signature">
-                With love, just for you.
-            </div>
-
-            <button class="close" onclick="closeNote()">
-                BACK TO YOUR GARDEN
-            </button>
-
+    <div id="play-area" style="display:none;">
+      <div id="progress-wrap">
+        <div class="progress-label">
+          <span>GARDEN PROGRESS</span>
+          <span id="count">0 / 5 FOUND</span>
         </div>
+        <div class="track"><div id="bar"></div></div>
+      </div>
 
+      <div id="garden">
+        <div class="moon"></div>
+        <div class="flower one">✿</div>
+        <div class="flower two">✿</div>
+        <div class="flower three">✿</div>
+      </div>
+
+      <div id="feedback">Your first little light is waiting...</div>
     </div>
 
+    <div id="final">
+      <div class="final-card">
+        <div style="font-size:12px;letter-spacing:3px;color:#986c82;">
+          MISSION COMPLETE
+        </div>
+        <h2>You found them all, Manisha.</h2>
+        <p>
+          You came looking for five little lights.
+          But here's a thought: some people bring their own
+          light wherever they go.
+        </p>
+        <p>
+          You have a way of making ordinary moments feel
+          a little more beautiful. I hope you never forget
+          how special that is.
+        </p>
+        <p style="font-family:'Playfair Display';font-size:21px;">
+          Keep being wonderfully you.
+        </p>
+        <div id="certificate">
+          <strong>OFFICIALLY CERTIFIED</strong><br><br>
+          Keeper of the Secret Garden<br>
+          <span style="font-family:'Playfair Display';font-size:23px;">
+            Manisha
+          </span><br><br>
+          Awarded for finding all five lights
+        </div>
+      </div>
+      <p style="color:#e7c9d6;font-family:'Playfair Display';font-size:20px;">
+        P.S. The garden looks better because you visited.
+      </p>
+      <button id="restart" onclick="location.reload()">PLAY AGAIN</button>
+    </div>
+
+    <div class="small">A tiny corner of the internet, made just for Manisha.</div>
+  </div>
 </div>
 
 <script>
+const compliments = [
+  "One found. A little reminder: your smile is someone's favourite view.",
+  "Two found. You make even the simplest moments feel memorable.",
+  "Three found. Never underestimate the good energy you bring.",
+  "Four found. The world needs more people who are simply, genuinely you.",
+  "Five found. Looks like the garden was waiting for its favourite person."
+];
 
-/* Stars */
+const positions = [
+  [18, 25], [68, 20], [45, 55], [80, 65], [25, 70],
+  [55, 35], [12, 50], [72, 42], [38, 18], [88, 30]
+];
 
-const stars = document.getElementById("stars");
+let found = 0;
+let active = false;
+let usedPositions = [];
 
-for(let i=0;i<90;i++){
-    const s=document.createElement("div");
-    s.className="star";
-    s.style.left=Math.random()*100+"%";
-    s.style.top=Math.random()*90+"%";
-    s.style.animationDelay=Math.random()*4+"s";
-    const size=1+Math.random()*2;
-    s.style.width=size+"px";
-    s.style.height=size+"px";
-    stars.appendChild(s);
+function startGame() {
+    document.getElementById("start-panel").style.display = "none";
+    document.getElementById("play-area").style.display = "block";
+    active = true;
+    spawnFirefly();
 }
 
-/* Flower generator */
+function spawnFirefly() {
+    if (!active || found >= 5) return;
 
-function createRose(){
+    const garden = document.getElementById("garden");
+    const old = document.querySelector(".firefly");
+    if (old) old.remove();
 
-    let petals="";
+    let available = positions.filter((p, i) => !usedPositions.includes(i));
+    if (available.length === 0) usedPositions = [];
 
-    const colors=[
-        "#a93655",
-        "#c64d68",
-        "#e17b8b",
-        "#f0a4a9",
-        "#d9657d"
-    ];
+    let index;
+    do {
+        index = Math.floor(Math.random() * positions.length);
+    } while (usedPositions.includes(index));
 
-    // Outer rose petals
-    for(let i=0;i<12;i++){
-        const angle=i*30;
-        petals+=`
-            <ellipse
-                class="petal"
-                cx="90"
-                cy="65"
-                rx="19"
-                ry="39"
-                fill="${colors[i%colors.length]}"
-                transform="rotate(${angle} 90 100)"
-                style="animation-delay:${1.5+i*.05}s"
-            />
-        `;
+    usedPositions.push(index);
+
+    const pos = positions[index];
+    const fly = document.createElement("button");
+    fly.className = "firefly";
+    fly.setAttribute("aria-label", "Catch firefly");
+    fly.style.left = pos[0] + "%";
+    fly.style.top = pos[1] + "%";
+
+    fly.onclick = function() {
+        if (!active) return;
+        found++;
+
+        document.getElementById("count").innerText = found + " / 5 FOUND";
+        document.getElementById("bar").style.width = (found * 20) + "%";
+        document.getElementById("feedback").innerText = compliments[found - 1];
+
+        fly.remove();
+
+        if (found === 5) {
+            active = false;
+            setTimeout(showFinal, 1300);
+        } else {
+            setTimeout(spawnFirefly, 650);
+        }
+    };
+
+    garden.appendChild(fly);
+}
+
+function showFinal() {
+    document.getElementById("play-area").style.display = "none";
+    document.getElementById("final").style.display = "block";
+    confetti();
+}
+
+function confetti() {
+    const colors = ["#f5d0df", "#f7d98b", "#d9e8c5", "#ffffff"];
+    for (let i = 0; i < 55; i++) {
+        const bit = document.createElement("div");
+        bit.style.position = "fixed";
+        bit.style.zIndex = "20";
+        bit.style.left = Math.random() * 100 + "vw";
+        bit.style.top = "-15px";
+        bit.style.width = "7px";
+        bit.style.height = "7px";
+        bit.style.borderRadius = "50%";
+        bit.style.background = colors[Math.floor(Math.random() * colors.length)];
+        bit.style.pointerEvents = "none";
+        bit.style.transition = "transform 3s linear, opacity 3s";
+        document.body.appendChild(bit);
+
+        setTimeout(() => {
+            bit.style.transform =
+              "translateY(" + (window.innerHeight + 50) + "px) rotate(500deg)";
+            bit.style.opacity = "0";
+        }, 50);
+
+        setTimeout(() => bit.remove(), 3300);
     }
-
-    // Inner rose petals
-    for(let i=0;i<9;i++){
-        const angle=i*40;
-        petals+=`
-            <ellipse
-                class="petal"
-                cx="90"
-                cy="80"
-                rx="12"
-                ry="27"
-                fill="${colors[(i+2)%colors.length]}"
-                transform="rotate(${angle} 90 100)"
-                style="animation-delay:${2+i*.06}s"
-            />
-        `;
-    }
-
-    petals+=`
-        <circle cx="90" cy="100" r="12" fill="#9d354f"/>
-        <path d="M84 102 Q88 88 98 96 Q100 106 90 109"
-            fill="#ed9a9d"/>
-    `;
-
-    return `
-    <svg class="plant-svg" viewBox="0 0 180 410">
-
-        <defs>
-            <linearGradient id="stemGradient" x1="0" x2="1">
-                <stop offset="0%" stop-color="#344c36"/>
-                <stop offset="100%" stop-color="#82986d"/>
-            </linearGradient>
-        </defs>
-
-        <path d="M90 395 Q72 240 90 100"
-            stroke="url(#stemGradient)"
-            stroke-width="7"
-            fill="none"
-            stroke-linecap="round"/>
-
-        <g class="leaf">
-            <path d="M83 300 Q20 235 32 285 Q48 320 83 300Z"
-                fill="#58724b"/>
-            <path d="M83 300 Q47 267 32 285"
-                stroke="#a4b184" fill="none"/>
-        </g>
-
-        <g class="leaf">
-            <path d="M91 245 Q157 175 150 235 Q137 272 91 245Z"
-                fill="#657e51"/>
-            <path d="M91 245 Q133 206 150 235"
-                stroke="#a4b184" fill="none"/>
-        </g>
-
-        <g class="leaf">
-            <path d="M85 355 Q37 322 42 357 Q58 381 85 355Z"
-                fill="#405a3b"/>
-        </g>
-
-        <g>
-            ${petals}
-        </g>
-
-    </svg>`;
 }
-
-/* Create garden */
-
-function startGarden(){
-
-    document.getElementById("intro").classList.add("hide");
-
-    const garden=document.getElementById("garden");
-    garden.classList.add("show");
-
-    const plants=document.getElementById("plants");
-
-    const flowerData=[
-        {left:"5%",delay:0,scale:.75},
-        {left:"20%",delay:.4,scale:.95},
-        {left:"37%",delay:.8,scale:.82},
-        {left:"54%",delay:1.2,scale:1.05},
-        {left:"70%",delay:1.6,scale:.9},
-        {left:"85%",delay:2,scale:.72}
-    ];
-
-    flowerData.forEach(f=>{
-
-        const flower=document.createElement("div");
-
-        flower.className="flower";
-        flower.style.left=f.left;
-        flower.style.setProperty("--scale",f.scale);
-
-        flower.style.animationDelay=
-            `${f.delay}s,${f.delay+2.8}s`;
-
-        flower.innerHTML=createRose();
-
-        plants.appendChild(flower);
-    });
-
-    // Floating golden pollen
-
-    for(let i=0;i<35;i++){
-
-        const p=document.createElement("div");
-
-        p.className="pollen";
-        p.style.left=Math.random()*100+"%";
-        p.style.bottom=(10+Math.random()*30)+"%";
-        p.style.animationDelay=Math.random()*8+"s";
-        p.style.animationDuration=(6+Math.random()*8)+"s";
-
-        garden.appendChild(p);
-    }
-
-    // Reveal personal letter button
-
-    setTimeout(()=>{
-        document.getElementById("noteButton").classList.add("show");
-    },5500);
-
-}
-
-function openNote(){
-    document.getElementById("note").classList.add("show");
-}
-
-function closeNote(){
-    document.getElementById("note").classList.remove("show");
-}
-
 </script>
-
 </body>
 </html>
 """
 
-components.html(
-    html,
-    height=850,
-    scrolling=False
-)
+components.html(html, height=900, scrolling=False)
