@@ -208,22 +208,28 @@ body::after{content:'';position:fixed;inset:0;z-index:40;pointer-events:none;
 .slide.on p{animation-delay:.35s}
 .tap{position:absolute;top:0;bottom:0;z-index:5;cursor:pointer}.tap.l{left:0;width:35%}.tap.r{right:0;width:65%}
 
-/* ---------- constellation ---------- */
-.cst{position:relative;width:min(360px,86vw);height:min(320px,42dvh);margin:26px 0 6px}
-.cst svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.cst line{stroke:rgba(246,226,180,.85);stroke-width:1.3;stroke-dasharray:1;stroke-dashoffset:1;
-  transition:stroke-dashoffset 1s ease;filter:drop-shadow(0 0 4px rgba(246,214,150,.9))}
-.cst line.drawn{stroke-dashoffset:0}
-.star{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border:none;background:none;cursor:pointer;display:grid;place-items:center}
-.star i{display:block;width:7px;height:7px;border-radius:50%;background:#fff6e0;box-shadow:0 0 10px 3px rgba(246,214,150,.7);opacity:.55;transition:.5s}
-.star.next i{opacity:1;animation:twinkle 1.2s ease-in-out infinite}
-.star.next::before{content:'';position:absolute;inset:6px;border-radius:50%;border:1px solid rgba(246,214,150,.6);animation:ping 1.6s ease-out infinite}
-.star.lit i{opacity:1;width:9px;height:9px;box-shadow:0 0 16px 6px rgba(246,214,150,.85)}
-@keyframes twinkle{50%{transform:scale(1.5)}}
-@keyframes ping{from{transform:scale(.5);opacity:1}to{transform:scale(1.6);opacity:0}}
-.sw{position:absolute;transform:translateX(-50%);font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--rose);white-space:nowrap;opacity:0;transition:opacity 1s,transform 1s}
-.sw.on{opacity:1}
-.cst.done line{stroke:#fff1cc;filter:drop-shadow(0 0 8px rgba(246,214,150,1))}
+/* ---------- flowers ---------- */
+.bouquet{width:min(400px,92vw);height:min(60dvh,520px);margin-top:4px;overflow:visible}
+.bouquet .wrap{opacity:0;transform:translateY(30px);transition:opacity 1.2s,transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.bouquet.bloom .wrap{opacity:1;transform:none}
+.bouquet .stem{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s ease .5s}
+.bouquet.bloom .stem{stroke-dashoffset:0}
+.bouquet .leaf{transform:rotate(var(--a)) scale(0);transition:transform 1.3s cubic-bezier(.2,.8,.2,1) var(--d)}
+.bouquet.bloom .leaf{transform:rotate(var(--a)) scale(1)}
+.bouquet .petal{transform:rotate(var(--a)) scale(.06);transition:transform 1.7s cubic-bezier(.2,.75,.2,1) var(--d)}
+.bouquet.bloom .petal{transform:rotate(var(--a)) scale(1)}
+.bouquet .dot{transform:scale(0);transition:transform .9s cubic-bezier(.3,1.6,.5,1) var(--d)}
+.bouquet.bloom .dot{transform:scale(1)}
+.bouquet .fl{cursor:pointer}
+.bouquet .fl.pulse{animation:flPulse .7s ease}
+@keyframes flPulse{50%{transform:scale(1.09)}}
+#petals{position:fixed;inset:0;pointer-events:none;z-index:55;overflow:hidden}
+.fp{position:absolute;animation:fall var(--d) linear forwards}
+.fp i{display:block;width:var(--s);height:calc(var(--s) * 1.15);border-radius:80% 0 55% 50%/55% 0 80% 50%;
+  background:radial-gradient(circle at 35% 30%,var(--c1),var(--c2) 60%,var(--c3));box-shadow:inset -2px -3px 6px rgba(0,0,0,.25);
+  animation:flutter var(--f) ease-in-out infinite alternate}
+@keyframes fall{0%{transform:translate(0,0);opacity:0}6%{opacity:1}90%{opacity:1}100%{transform:translate(var(--x),var(--y));opacity:0}}
+@keyframes flutter{from{transform:rotateX(0) rotateY(0) rotateZ(0)}to{transform:rotateX(260deg) rotateY(120deg) rotateZ(200deg)}}
 
 /* ---------- scratch ---------- */
 .scratch{position:relative;width:min(340px,86vw);aspect-ratio:16/10;border-radius:18px;overflow:hidden;margin-top:28px;
@@ -281,6 +287,7 @@ body::after{content:'';position:fixed;inset:0;z-index:40;pointer-events:none;
 <canvas id="pc"></canvas>
 <canvas id="fx"></canvas>
 <div id="flash"></div>
+<div id="petals"></div>
 <audio id="music" src="music.mp3" loop preload="auto"></audio>
 <button id="musicBtn" class="music-btn" aria-label="Music" hidden><i></i><i></i><i></i></button>
 <div class="progress"><span id="progressFill"></span></div>
@@ -330,6 +337,15 @@ body::after{content:'';position:fixed;inset:0;z-index:40;pointer-events:none;
   <button class="btn later" id="giftNext" data-next>Let's begin</button>
 </section>
 
+<!-- FLOWERS -->
+<section class="screen" id="s-flowers">
+  <p class="eyebrow">Because you deserve them</p>
+  <h2 class="title">Flowers, <em>for you</em></h2>
+  <svg class="bouquet" id="bouquet" viewBox="0 0 400 510" preserveAspectRatio="xMidYMid meet"></svg>
+  <p class="sub later" id="flSub" style="margin-top:0">Tap a flower.</p>
+  <button class="btn later" id="flNext" data-next style="margin-top:16px">Continue</button>
+</section>
+
 <!-- CANDLE -->
 <section class="screen" id="s-candle">
   <p class="eyebrow">Close your eyes</p>
@@ -363,15 +379,6 @@ body::after{content:'';position:fixed;inset:0;z-index:40;pointer-events:none;
     <div class="tap l" id="tapL"></div><div class="tap r" id="tapR"></div>
   </div>
   <button class="btn later" id="storyNext" data-next style="margin-top:22px">Continue</button>
-</section>
-
-<!-- CONSTELLATION -->
-<section class="screen" id="s-stars">
-  <p class="eyebrow">Look up</p>
-  <h2 class="title">Connect <em>the stars</em></h2>
-  <p class="sub" id="starSub">Tap the glowing one.</p>
-  <div class="cst" id="cst"><svg id="cstSvg"></svg></div>
-  <button class="btn later" id="starNext" data-next>Next</button>
 </section>
 
 <!-- SCRATCH -->
@@ -436,10 +443,6 @@ const CONFIG = {
     { k:"So today",      h:"is all about you.",                         p:"" }
   ],
 
-  // 5 words that appear as she connects the stars (they draw the first letter of her name)
-  starWords: ["kind", "fearless", "radiant", "rare", "unforgettable"],
-  starLine: "Even the stars spell your name tonight.",
-
   scratch: "A year full of peace, loud laughter, and everything you've been quietly hoping for.",
 
   letter: [
@@ -471,7 +474,7 @@ $('#finaleLine').textContent = CONFIG.finale;
 $('#scratchMsg').innerHTML = '<div><em>Wish granted in advance</em>' + CONFIG.scratch + '</div>';
 
 /* ---------- screens ---------- */
-const order = ['intro','count','name','gift','candle','balloons','stories','stars','scratch','letter','finale'];
+const order = ['intro','count','name','gift','flowers','candle','balloons','stories','scratch','letter','finale'];
 let cur = 0;
 const hooks = {}, leaves = {};
 function go(i){
@@ -785,43 +788,125 @@ $('#tapL').addEventListener('click', () => playStory(Math.max(0, si - 1)));
 hooks.stories = () => playStory(0);
 leaves.stories = () => clearTimeout(st);
 
-/* ---------- constellation (draws the first letter: M) ---------- */
-const starPts = [[12,88],[22,10],[50,62],[78,10],[88,88]];
-let starIdx = 0;
-hooks.stars = () => {
-  const box = $('#cst'); if (box.querySelector('.star')) return;
-  const bw = box.clientWidth, bh = box.clientHeight;
-  $('#cstSvg').setAttribute('viewBox', `0 0 ${bw} ${bh}`);
-  starPts.forEach((p, i) => {
-    const b = document.createElement('button'); b.className = 'star' + (i === 0 ? ' next' : '');
-    b.style.left = p[0] + '%'; b.style.top = p[1] + '%'; b.innerHTML = '<i></i>';
-    const w = document.createElement('div'); w.className = 'sw'; w.textContent = CONFIG.starWords[i] || '';
-    w.style.left = p[0] + '%'; w.style.top = (p[1] < 50 ? p[1] - 16 : p[1] + 7) + '%';
-    box.appendChild(b); box.appendChild(w);
-    b.addEventListener('click', () => {
-      if (i !== starIdx) return;
-      b.classList.remove('next'); b.classList.add('lit'); w.classList.add('on'); buzz(12);
-      const r = b.getBoundingClientRect(); burst(r.left + r.width/2, r.top + r.height/2, 30, 3);
-      if (i > 0){
-        const q = starPts[i-1];
-        const ln = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-        ln.setAttribute('x1', q[0]*bw/100); ln.setAttribute('y1', q[1]*bh/100); ln.setAttribute('x2', p[0]*bw/100); ln.setAttribute('y2', p[1]*bh/100);
-        ln.setAttribute('pathLength', '1');
-        $('#cstSvg').appendChild(ln); requestAnimationFrame(() => requestAnimationFrame(() => ln.classList.add('drawn')));
-      }
-      starIdx++;
-      const nxt = box.querySelectorAll('.star')[starIdx];
-      if (nxt) nxt.classList.add('next');
-      else {
-        setTimeout(() => {
-          box.classList.add('done'); show(5); buzz([20, 40, 20]);
-          $('#starSub').textContent = CONFIG.starLine;
-        }, 900);
-        showLater('#starNext', 2200);
+/* ---------- flowers ---------- */
+const FC = {
+  red:   ['#3a040c','#8c1023','#d23b50'],
+  blush: ['#8a4c57','#e0a0aa','#fbe5e5'],
+  cream: ['#a3876a','#e8dac2','#fffaf2'],
+  peach: ['#94512f','#e6a27b','#fde4d2']
+};
+const FLOWERS = [
+  { x:200, y:94,  R:31, c:'peach' },
+  { x:156, y:130, R:38, c:'cream' },
+  { x:246, y:128, R:38, c:'red'   },
+  { x:118, y:198, R:42, c:'blush' },
+  { x:282, y:196, R:42, c:'blush' },
+  { x:200, y:182, R:50, c:'red'   }
+];
+function petalPath(h, w, b){
+  return `M0,${-b} C${-w},${-b - h*.22} ${-w*.86},${-h} 0,${-h} C${w*.86},${-h} ${w},${-b - h*.22} 0,${-b}Z`;
+}
+function buildBouquet(){
+  let defs = '<defs>';
+  for (const k in FC){
+    const c = FC[k];
+    defs += `<radialGradient id="pg-${k}" cx=".5" cy="1" fx=".5" fy="1" r="1.08"><stop offset="0" stop-color="${c[0]}"/><stop offset=".55" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></radialGradient>`;
+  }
+  defs += `<linearGradient id="lg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#16291b"/><stop offset="1" stop-color="#5a8058"/></linearGradient>
+    <linearGradient id="wb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2430"/><stop offset="1" stop-color="#121016"/></linearGradient>
+    <linearGradient id="wf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3240"/><stop offset=".5" stop-color="#1d1922"/><stop offset="1" stop-color="#0c0a0f"/></linearGradient>
+    <linearGradient id="rb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8925a"/><stop offset=".45" stop-color="#f7e6bc"/><stop offset="1" stop-color="#a98245"/></linearGradient>
+    <radialGradient id="cup"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    <radialGradient id="bb"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#d9cfbf"/></radialGradient>
+    <filter id="fs" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".45"/></filter>
+  </defs>`;
+
+  // leaves behind the flowers
+  const leaves = [[96,150,-62,66],[304,148,62,66],[84,228,-88,60],[316,226,88,60],[146,84,-30,58],[256,82,30,58],[200,70,-4,52],[120,250,-120,50],[280,250,120,50]];
+  let L = '';
+  leaves.forEach((l, i) => {
+    const h = l[3], w = h*.3;
+    L += `<g transform="translate(${l[0]},${l[1]})"><g class="leaf" style="--a:${l[2]}deg;--d:${(1 + i*.08).toFixed(2)}s">
+      <path d="M0,0 C${w},${-h*.3} ${w*.7},${-h*.85} 0,${-h} C${-w*.7},${-h*.85} ${-w},${-h*.3} 0,0Z" fill="url(#lg)"/>
+      <path d="M0,0 L0,${-h*.92}" stroke="rgba(220,240,210,.18)" stroke-width=".8"/></g></g>`;
+  });
+
+  // stems
+  let St = '';
+  FLOWERS.forEach(f => {
+    St += `<path class="stem" pathLength="1" d="M${f.x},${f.y} Q${(f.x + 200)/2},${f.y + 140} ${196 + (f.x - 200)*.04},480" fill="none" stroke="#2f4a2f" stroke-width="3.2" stroke-linecap="round"/>`;
+  });
+
+  // flowers
+  const layers = [ {n:6,s:1,w:.78,o:0}, {n:6,s:.9,w:.76,o:30}, {n:5,s:.78,w:.74,o:12}, {n:5,s:.65,w:.72,o:48}, {n:4,s:.52,w:.7,o:20}, {n:4,s:.4,w:.72,o:65}, {n:3,s:.28,w:.75,o:35} ];
+  let F = '';
+  FLOWERS.forEach((f, fi) => {
+    const base = 1.6 + fi*.22;
+    let g = '';
+    layers.forEach((ly, li) => {
+      for (let k = 0; k < ly.n; k++){
+        const a = ly.o + k*360/ly.n + rand(-8, 8) + fi*17;
+        const h = f.R*ly.s*rand(.94,1.05), d = petalPath(h, h*ly.w*.62*rand(.9,1.1), f.R*.04);
+        g += `<g class="petal" style="--a:${a.toFixed(1)}deg;--d:${(base + li*.14).toFixed(2)}s">
+          <path d="${d}" fill="url(#pg-${f.c})" stroke="rgba(40,0,10,.12)" stroke-width=".45"/>
+          ${li ? `<path d="${d}" fill="${FC[f.c][0]}" fill-opacity="${(li*.085).toFixed(3)}"/>` : ''}
+          <path d="M${-h*.32},${-h*.9} Q0,${-h*1.02} ${h*.32},${-h*.9}" fill="none" stroke="rgba(255,255,255,.1)" stroke-width=".6"/></g>`;
       }
     });
+    const r = f.R*.12, c0 = FC[f.c][0];
+    g += `<g class="petal" style="--a:0deg;--d:${(base + .9).toFixed(2)}s"><circle r="${f.R*.2}" fill="url(#cup)"/><circle r="${r*1.2}" fill="${c0}"/>
+      <path d="M${-r},0 A${r},${r} 0 1,1 ${r*.5},${r*.9} M${-r*.4},${-r*.2} A${r*.45},${r*.45} 0 1,1 ${r*.2},${r*.4}" fill="none" stroke="${FC[f.c][1]}" stroke-width="1.1" opacity=".7"/></g>`;
+    F += `<g transform="translate(${f.x},${f.y})"><g class="fl" data-i="${fi}" filter="url(#fs)">${g}</g></g>`;
   });
+
+  // baby's breath
+  let B = '';
+  for (let i = 0; i < 30; i++){
+    const a = Math.random()*6.28, rr = Math.sqrt(Math.random());
+    const x = 200 + Math.cos(a)*168*rr, y = 150 + Math.sin(a)*105*rr;
+    B += `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><circle class="dot" r="${rand(1.5,3).toFixed(1)}" fill="url(#bb)" style="--d:${rand(2.6,3.6).toFixed(2)}s"/></g>`;
+  }
+
+  const wrapBack = `<polygon class="wrap" points="60,236 340,236 214,498 186,498" fill="url(#wb)"/>`;
+  const wrapFront = `<g class="wrap">
+    <path d="M46,262 Q200,320 354,262 L214,504 L186,504 Z" fill="url(#wf)" stroke="#c9a368" stroke-opacity=".55" stroke-width="1"/>
+    <path d="M118,292 L192,498 M282,292 L208,498 M200,318 L200,500" stroke="rgba(255,255,255,.045)" stroke-width="1.2"/>
+    <path d="M166,420 L234,420 L227,446 L173,446 Z" fill="url(#rb)"/>
+    <ellipse cx="176" cy="426" rx="25" ry="10" transform="rotate(-22 176 426)" fill="none" stroke="url(#rb)" stroke-width="6"/>
+    <ellipse cx="224" cy="426" rx="25" ry="10" transform="rotate(22 224 426)" fill="none" stroke="url(#rb)" stroke-width="6"/>
+    <path d="M195,436 L178,482 L187,477 L195,486 Z M205,436 L222,482 L213,477 L205,486 Z" fill="url(#rb)"/>
+    <circle cx="200" cy="432" r="7" fill="url(#rb)"/></g>`;
+
+  $('#bouquet').innerHTML = defs + wrapBack + L + B + St + F + wrapFront;
+  $$('#bouquet .fl').forEach(el => el.addEventListener('click', e => {
+    el.classList.remove('pulse'); void el.getBoundingClientRect(); el.classList.add('pulse'); buzz(12);
+    const c = FLOWERS[+el.dataset.i].c;
+    for (let i = 0; i < 10; i++) fpetal(e.clientX + rand(-12, 12), e.clientY + rand(-12, 12), c, true);
+  }));
+}
+const petalCols = { red:['#e2566a','#a8162c','#560812'], blush:['#fff0f0','#eab0b8','#a45f6a'], cream:['#ffffff','#f0e4d0','#b59c7c'], peach:['#fff0e4','#eeaf8a','#a3603d'] };
+function fpetal(x, y, color, burstOut){
+  const cols = petalCols[color || ['red','blush','blush','red','cream','peach'][Math.floor(Math.random()*6)]];
+  const el = document.createElement('div'); el.className = 'fp';
+  const s = rand(10, 18), d = burstOut ? rand(3.5, 6) : rand(7, 12);
+  el.style.left = (x ?? rand(0, W)) + 'px'; el.style.top = (y ?? -40) + 'px';
+  el.style.setProperty('--d', d + 's'); el.style.setProperty('--s', s + 'px'); el.style.setProperty('--f', rand(1.6, 3.2) + 's');
+  el.style.setProperty('--x', rand(-140, 140) + 'px');
+  el.style.setProperty('--y', (burstOut ? H - (y || 0) + 60 : H + 80) + 'px');
+  el.style.setProperty('--c1', cols[0]); el.style.setProperty('--c2', cols[1]); el.style.setProperty('--c3', cols[2]);
+  el.innerHTML = '<i></i>';
+  $('#petals').appendChild(el);
+  setTimeout(() => el.remove(), d*1000 + 100);
+}
+let rainTimer;
+hooks.flowers = () => {
+  if (!$('#bouquet').innerHTML) buildBouquet();
+  requestAnimationFrame(() => requestAnimationFrame(() => $('#bouquet').classList.add('bloom')));
+  setTimeout(() => { rainTimer = setInterval(() => fpetal(), 420); }, 2600);
+  setTimeout(() => show(3), 3800);
+  showLater('#flSub', 4000); showLater('#flNext', 4800);
 };
+leaves.flowers = () => clearInterval(rainTimer);
 
 /* ---------- scratch ---------- */
 hooks.scratch = () => {
